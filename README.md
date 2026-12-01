@@ -1,36 +1,42 @@
 # HANZIVA RunReceipt
 
-RunReceipt runs a local command you specify and records the SHA-256 and byte size of the files you declare. A versioned JSON receipt lets you or a teammate check whether those inputs and outputs still match after a build, conversion, or export.
+RunReceipt records a local command's exit status and the SHA-256 of the files you declare. Send the JSON receipt with your build, conversion, or export so the recipient can check for changes offline.
 
-RunReceipt 是本地命令回执工具。指定原始文件和预期产物后，它会生成 JSON 回执，记录命令退出码及文件摘要。交付后可用 `verify` 查看哪些文件已变更、缺失或无法核对。
+RunReceipt 把本地命令的退出状态、输入文件和产物摘要写进 JSON 回执。接收方可以离线核对哪些文件变更、缺失或无法读取。
 
-## Quick start
+## Try the demo
 
-Use Python 3.11 or later. From the source checkout, preferably in a virtual environment, install the CLI.
+From the repository root, run the [synthetic delivery demo](examples/demo.py) in a POSIX shell with Python 3.11 or later. It runs directly from source.
 
 ```sh
-python -m pip install .
+demo="$(mktemp -d)/runreceipt"
+PYTHONPATH=src python3 examples/demo.py "$demo"
 ```
 
-The example uppercases a synthetic input in a scratch directory. Run these commands from the source checkout in a POSIX shell.
+```text
+Original delivery verified (exit 0).
+Same-size edit detected (exit 1). result.txt changed.
+```
+
+The demo puts the unchanged input, converter, result and receipt in `delivery/`. It places a separate edited copy in `edited/` and writes two verification results to `verified.json` and `changed.json`. The samples contain synthetic data. The diagnostic JSON includes relative file paths, sizes and hashes.
+
+## Install and use
+
+From the repository root, install in your Python environment with `python -m pip install .`. The CLI has no runtime dependencies. It is also available as `python -m hanziva_runreceipt`.
+
+This example creates a fresh delivery with an uppercase text conversion. From the repository root, run the commands in a POSIX shell.
 
 ```sh
 scratch=$(mktemp -d)
-cp -R examples "$scratch/"
+mkdir "$scratch/examples"
+cp examples/input.txt examples/convert.py "$scratch/examples/"
 runreceipt run --root "$scratch" --receipt receipt.json \
-  --input examples/input.txt --output result.txt \
-  -- python3 examples/convert.py
-runreceipt verify --root "$scratch" --receipt receipt.json
-```
-
-Open `result.txt` and `receipt.json` in the scratch directory to see the converted text and its evidence. Append a line to the result and rerun verification to see a `changed` result for `result.txt` and exit code `1`.
-
-```sh
-printf '\nchanged\n' >> "$scratch/result.txt"
+  --input examples/input.txt --input examples/convert.py \
+  --output result.txt -- python3 examples/convert.py
 runreceipt verify --root "$scratch" --receipt receipt.json --json
 ```
 
-The installed CLI is also available as `python -m hanziva_runreceipt`. Its runtime uses the Python standard library.
+To hand off the example, share `receipt.json` and the declared files with their relative paths intact. The recipient runs the same verification command with `--root` pointing at their copy.
 
 ## Record and verify a run
 
