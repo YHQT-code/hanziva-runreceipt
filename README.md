@@ -4,6 +4,8 @@ RunReceipt records a local command's exit status and the SHA-256 of the files yo
 
 RunReceipt 把本地命令的退出状态、输入文件和产物摘要写进 JSON 回执。接收方可以离线核对哪些文件变更、缺失或无法读取。
 
+[Inspect a sample receipt in your browser](https://yhqt-code.github.io/hanziva-bundlediff/?example=1) and compare its declared outputs with a delivery manifest.
+
 ## Try the demo
 
 From the repository root, run the [synthetic delivery demo](examples/demo.py) in a POSIX shell with Python 3.11 or later. It runs directly from source.
