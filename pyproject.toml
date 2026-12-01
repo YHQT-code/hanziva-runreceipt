@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hanziva-runreceipt"
+version = "0.1.0"
+description = "Create and verify local command receipts with SHA-256 file evidence."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+runreceipt = "hanziva_runreceipt.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hanziva_runreceipt"]
