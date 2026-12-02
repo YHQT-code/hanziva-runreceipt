@@ -10,7 +10,22 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
+keywords = ["sha256", "receipt", "reproducible", "build-tools", "file-integrity", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Utilities",
+]
 dependencies = []
+
+[project.urls]
+Homepage = "https://yhqt-code.github.io/hanziva-labs/#runreceipt-title"
+Repository = "https://github.com/YHQT-code/hanziva-runreceipt"
+Issues = "https://github.com/YHQT-code/hanziva-runreceipt/issues"
+Catalog = "https://yhqt-code.github.io/hanziva-labs/"
 
 [project.scripts]
 runreceipt = "hanziva_runreceipt.cli:main"
