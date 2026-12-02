@@ -24,7 +24,14 @@ The demo puts the unchanged input, converter, result and receipt in `delivery/`.
 
 ## Install and use
 
-From the repository root, install in your Python environment with `python -m pip install .`. The CLI has no runtime dependencies. It is also available as `python -m hanziva_runreceipt`.
+Install the CLI with Homebrew. [HANZIVA Homebrew tap](https://github.com/YHQT-code/homebrew-hanziva)
+
+```sh
+brew install yhqt-code/hanziva/runreceipt
+runreceipt --help
+```
+
+If you use a Python environment, run `python -m pip install .` from the repository root. The CLI has no runtime dependencies. It is also available as `python -m hanziva_runreceipt`.
 
 This example creates a fresh delivery with an uppercase text conversion. From the repository root, run the commands in a POSIX shell.
 
